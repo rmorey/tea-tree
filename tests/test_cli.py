@@ -182,3 +182,11 @@ def test_cli_errors_on_missing_path(tmp_path) -> None:
     result = runner.invoke(app, [str(missing)])
     assert result.exit_code == 1
     assert "Path does not exist" in result.stdout
+
+
+def test_cli_root_directory_displays_slash() -> None:
+    """Ensure running ttree on '/' shows '/' as the root label, not empty."""
+    result = runner.invoke(app, ["/", "-d", "0", "-m", "0"])
+    assert result.exit_code == 0
+    # The output should start with "/" as the root directory label
+    assert result.stdout.startswith("/")

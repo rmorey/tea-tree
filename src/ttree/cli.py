@@ -336,7 +336,7 @@ def main(
     if directory in (".", ""):
         display_root = "."
     else:
-        display_root = directory.rstrip("/")
+        display_root = directory.rstrip("/") or "/"
 
     root_tree = Tree(f"[dir]{display_root}[/dir]")
     stats = CrawlStats()
